@@ -20,15 +20,18 @@ range(sub.time$Dates)
 ```r
 
 data(NCEP_Iberia_tas)
-plotMeanGrid(NCEP_Iberia_tas)
+plotClimatology(climatology(NCEP_Iberia_tas, clim.fun = list(FUN = "mean", na.rm = T)),
+                backdrop.theme = "countries", 
+                scales = list(draw = T))
 ```
 
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation2.1.png)
 
 ```r
 sub.geo <- subsetGrid(NCEP_Iberia_tas, lonLim = c(-1, 3), latLim = c(39,43))
-plotMeanGrid(sub.geo)
-
+plotClimatology(climatology(sub.geo, clim.fun = list(FUN = "mean", na.rm = T)),
+                backdrop.theme = "countries", 
+                scales = list(draw = T))
 ```
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation3.1.png)
 
