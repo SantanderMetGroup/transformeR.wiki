@@ -218,11 +218,11 @@ tp_latlonMean <- aggregateGrid(NCEP_Iberia_tp,
 Another typical operation is the aggregation by members, typically the ensemble mean, but also other user-defined functions may be needed, such as a particular percentile, maximum, minimum...
 
 ```r
-data("tasmax_forecast")
+data(S4_Iberia_tas)
 # Ensemble mean
-mn <- aggregateGrid(grid = tasmax_forecast, aggr.mem = list(FUN = "mean", na.rm = TRUE))
+mn <- aggregateGrid(grid = S4_Iberia_tas, aggr.mem = list(FUN = "mean", na.rm = TRUE))
 # Ensemble median
-ens50 <- aggregateGrid(grid = tasmax_forecast,
+ens50 <- aggregateGrid(grid = S4_Iberia_tas,
                        aggr.mem = list(FUN = "quantile", probs = 0.5, na.rm = TRUE))
 #plot ensemble median
 plotClimatology(climatology(ens50, clim.fun = list(FUN = "mean")), 
@@ -231,4 +231,4 @@ plotClimatology(climatology(ens50, clim.fun = list(FUN = "mean")),
 
 ```
 
-![](http://meteo.unican.es/work/transformeR/wiki/figs/aggregationMember.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/aggregationMemberIberia.png)
