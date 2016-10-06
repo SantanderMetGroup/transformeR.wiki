@@ -14,9 +14,12 @@ Grid data:
 ```r
 data(NCEP_Iberia_tas)
 
-plotMeanGrid(NCEP_Iberia_tas)
+plotClimatology(climatology(NCEP_Iberia_tas, list(FUN = mean, na.rm = T)), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T),
+                main = attr(NCEP_Iberia_tas$Variable, "longname"))
 ```
-![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation7.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation7.1.png)
 
 <!--
 Station data:
