@@ -48,10 +48,13 @@ GtoG <- interpGrid(NCEP_Iberia_tas,
 ## [2016-02-18 10:47:31] Performing bilinear interpolation... may take a while
 ## [2016-02-18 10:47:31] Done
 
-plotMeanGrid(GtoG)
+plotClimatology(climatology(GtoG, list(FUN = mean, na.rm = T)), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T),
+                main = attr(NCEP_Iberia_tas$Variable, "longname"))
 
 ```
-![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation9.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation9.1.png)
 
 Note that new attributes "interpolation", "resX" and "resY" indicate that the original data have been interpolated:
 
@@ -84,7 +87,10 @@ GtoG <- interpGrid(NCEP_Iberia_tas,
 ## [2016-02-18 10:47:32] Performing nearest interpolation... may take a while
 ## [2016-02-18 10:47:44] Done
 
-plotMeanGrid(GtoG)
+plotClimatology(climatology(GtoG, list(FUN = mean, na.rm = T)), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T),
+                main = attr(NCEP_Iberia_tas$Variable, "longname"))
 ```
 
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation10.png)
