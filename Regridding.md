@@ -93,7 +93,7 @@ plotClimatology(climatology(GtoG, list(FUN = mean, na.rm = T)),
                 main = attr(NCEP_Iberia_tas$Variable, "longname"))
 ```
 
-![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation10.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation10.1.png)
 
 The `new.coordinates`argument can be filled with an existing grid of other loaded data. We can use function `getGrid`to extract the coordinates:
 
@@ -161,111 +161,7 @@ plotMeanGrid(PtoG)
 
 -->
 
-<!--
 
-### Time aggregation
-
-Function `timeAggregation` in `transformeR` performs data transformation to the desired time scale ("daily", "monthly" or "annual") by specifying an aggregation function. In this example, daily precipitation data is loaded and the annual accumulated precipitation (sum of the daily precipitation) is obtained:
-
-```r
-data(NCEP_Iberia_tp)
-```
-* Obtaining the annual accumulated precipitation:
-
-```r
-tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.d = "sum", aggr.m = "sum", aggr.y = "sum")
-
-## Data is not sub-daily: aggr.d will be ignored
-## Applying sum monthly aggregation function
-## [2016-02-18 10:47:48] Aggregating...
-## [2016-02-18 10:47:48] Done.
-## Applying sum annual aggregation function
-## [2016-02-18 10:47:48] Aggregating...
-## [2016-02-18 10:47:48] Done.
-```
-
-The message returned by the function reports that the input data is not sub-dalily, thus we could omit the `aggr.d` argument:
-
-```r
-tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.m = "sum", aggr.y = "sum")
-
-## Applying sum monthly aggregation function
-## [2016-02-18 10:47:48] Aggregating...
-## [2016-02-18 10:47:48] Done.
-## Applying sum annual aggregation function
-## [2016-02-18 10:47:48] Aggregating...
-## [2016-02-18 10:47:48] Done.
-```
-
-Note that the aggregation is done by steps, this is, data is first monthly aggregated and then annually. However, `timeAggregation` allows the direct aggregation of daily data into annual data:
-
-```r
-tp_annual <- timeAggregation(NCEP_Iberia_tp, aggr.y = "sum")
-
-## Applying sum annual aggregation function
-## [2016-02-18 10:47:49] Aggregating...
-## [2016-02-18 10:47:49] Done.
-```
-
-To obtain monthly data, argument `aggr.y` is omitted:
-```r
-tp_monthly <- timeAggregation(NCEP_Iberia_tp, aggr.m = "sum")
-
-## Applying sum monthly aggregation function
-## [2016-02-18 10:47:49] Aggregating...
-## [2016-02-18 10:47:49] Done.
-```
-
-Monthly data can be also the input:
-```r
-tp_annual <- timeAggregation(tp_monthly, aggr.y = "sum")
-
-## Applying sum annual aggregation function
-## [2016-02-18 10:47:49] Aggregating...
-## [2016-02-18 10:47:49] Done.
-```
-
-```r
-# Plots of the daily and annual precipitation
-par(mfrow = c(1,2))
-plotMeanGrid(NCEP_Iberia_tp)
-plotMeanGrid(tp_annual)
-```
-![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation14.png)
-
--->
 ***
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/transformeR/wiki)
-
-```r
-print(sessionInfo())
-
-## R version 3.2.3 (2015-12-10)
-## Platform: x86_64-pc-linux-gnu (64-bit)
-## Running under: Ubuntu 14.04.3 LTS
-## 
-## locale:
-##  [1] LC_CTYPE=en_US.UTF-8          LC_NUMERIC=C                 
-##  [3] LC_TIME=es_ES.UTF-8           LC_COLLATE=en_US.UTF-8       
-##  [5] LC_MONETARY=es_ES.UTF-8       LC_MESSAGES=en_US.UTF-8      
-##  [7] LC_PAPER=es_ES.UTF-8          LC_NAME=es_ES.UTF-8          
-##  [9] LC_ADDRESS=es_ES.UTF-8        LC_TELEPHONE=es_ES.UTF-8     
-## [11] LC_MEASUREMENT=es_ES.UTF-8    LC_IDENTIFICATION=es_ES.UTF-8
-## 
-## attached base packages:
-## [1] grid      stats     graphics  grDevices utils     datasets  methods  
-## [8] base     
-## 
-## other attached packages:
-## [1] fields_8.3-6      maps_3.0.2        spam_1.3-0        loadeR_0.2-0     
-## [5] loadeR.java_1.1-0 rJava_0.9-8      
-## 
-## loaded via a namespace (and not attached):
-##  [1] lattice_0.20-31 digest_0.6.8    bitops_1.0-6    formatR_1.2    
-##  [5] magrittr_1.5    evaluate_0.7    stringi_0.4-1   sp_1.1-0       
-##  [9] akima_0.5-12    rmarkdown_0.6.1 tools_3.2.3     stringr_1.0.0  
-## [13] RCurl_1.95-4.7  yaml_2.1.13     abind_1.4-3     htmltools_0.2.6
-## [17] knitr_1.10.5
-
-```
