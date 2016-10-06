@@ -66,7 +66,7 @@ plotMeanGrid(sub.Grid)
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation6.png)
 
 
-#### Member subsetting:
+#### Members:
 If the data is multimember, function `subsetGrid` can also be applied to select some members.
 
 ```r
