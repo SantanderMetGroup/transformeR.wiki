@@ -25,7 +25,7 @@ pred <- makeMultiGrid(NCEP_Iberia_tas, NCEP_Iberia_tp)
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation15.png)
 -->
 
-#Principal Components and EOFs
+###Principal Components and EOFs
 
 Here, a PCA is performed to the *multifield* previously loaded. In this example, we will retain the PCs explaining the 90% of the variability of each field (although note that it is also possible to retain all PCs, or a user-defined number of them: type `help("prinComp")` for details).
 
@@ -50,9 +50,16 @@ plotEOF(pca.pred, "tp", n.eofs = 2)
 ```
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation17.png)
 
+###Grid from PCs
+
+The inverse operation is done with function `gridFromPCs`:
+```r
+tp <- gridFromPCs(pca.pred, var = "tp")
+```
+
 ***
 
-[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/transformeR/wiki)
 
 
 `
