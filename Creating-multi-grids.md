@@ -37,13 +37,13 @@ str(example.mg$Data)
 ## - attr(*, "dimensions")= chr [1:4] "var" "time" "lat" "lon"
 ```
 
-The opposite operation (i.e. extracting a variable from a multigrid), can be done with function `subsetGrid` (see section [2.3. Grid subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Grid-subsetting)).
+The opposite operation (i.e. extracting a variable from a multigrid), can be done with function `subsetGrid` (Go to section [2.3. Grid subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Grid-subsetting) for more examples of data subsetting).
 
 ```r
 tas <- subsetGrid(example.mg, var = "tas")
 
 ```
-Go to section [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Spatio-temporal subsetting) for more examples of data subsetting.
+
 
 ***
 
