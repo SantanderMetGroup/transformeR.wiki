@@ -232,3 +232,6 @@ plotClimatology(climatology(ens50, clim.fun = list(FUN = "mean")),
 ```
 
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/aggregationMemberIberia.png)
+
+***
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/transformeR/wiki)
