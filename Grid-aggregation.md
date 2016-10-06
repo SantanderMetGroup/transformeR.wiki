@@ -94,7 +94,30 @@ tpclim_daily <- climatology(NCEP_Iberia_tp, clim.fun = list(FUN = "mean"))
 plotMeanGrid(tpclim_daily)
 ```
 
-![](http://meteo.unican.es/work/juaco/climatologyDaily.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/climatologyDaily.png)
+
+Having calculated the climatology, function `plotClimatology` can be used for data visualization. This function provides a lot of plotting options, thus, the combination of it with `climatology` constitutes a sophisticated version of function plotMeanGrid, allowing to define the aggregation function for plotting. Therefore, `plotMeanGrid` is deprecated.
+
+The following example is the equivalent to function `plotMeanGrid`:
+
+```
+plotClimatology(climatology(NCEP_Iberia_tp, clim.fun = list(FUN = "mean")), 
+                backdrop.theme = "coastline", 
+                scales = list(draw = TRUE), 
+                main = "total precipitation amount")
+```
+![](http://meteo.unican.es/work/transformeR/wiki/figs/climatologyDaily2.png)
+
+In the next example percentile 90 is calculated and plotted:  
+```
+plotClimatology(climatology(NCEP_Iberia_tp, clim.fun = list(FUN = quantile, 
+                probs = .9, na.rm = T)), 
+                scales = list(draw = TRUE),
+                backdrop.theme = "coastline")
+```
+
+![](http://meteo.unican.es/work/transformeR/wiki/figs/climatologyDaily3.png)
+
 
 Other climatologies (for instance the monthly or seasonal climatologies of say, accumulated precipitation) can be obtained by combining `aggregateGrid` and `climatology` accordingly. `subsetGrid` may be also used in order to compute monthly values from seasonal time slices...
 
