@@ -203,7 +203,7 @@ mtext(text = lats, side = 2, line=0.3, at = seq(0,1,0.165), las=1)
 image.plot(mat, col=jet.colors(21), legend.only = TRUE, legend.lab = "DJF precip (mm)")
 ```
 
-![](http://meteo.unican.es/work/juaco/aggregationLat.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/aggregationLat.png)
 
 In order to obtain a complete spatial aggregation (i.e. a single time series for the whole domain and for each member if any), both `aggr.lon` and `aggr.lat` options are specified. For instance, the spatial mean of the example dataset (mean winter precipitation over the Iberian Peninsula):
 
@@ -220,12 +220,15 @@ Another typical operation is the aggregation by members, typically the ensemble 
 ```r
 data("tasmax_forecast")
 # Ensemble mean
-mn <- aggregateGrid(grid = tasmax_forecast, aggr.mem = list("mean", na.rm = TRUE))
+mn <- aggregateGrid(grid = tasmax_forecast, aggr.mem = list(FUN = "mean", na.rm = TRUE))
 # Ensemble median
-ens90 <- aggregateGrid(grid = tasmax_forecast,
-                       aggr.mem = list("quantile", probs = 0.5, na.rm = TRUE))
-plotMeanGrid(mn)
+ens50 <- aggregateGrid(grid = tasmax_forecast,
+                       aggr.mem = list(FUN = "quantile", probs = 0.5, na.rm = TRUE))
+#plot ensemble median
+plotClimatology(climatology(ens50, clim.fun = list(FUN = "mean")), 
+                backdrop.theme = "countries", 
+                scales = list(draw = T))
+
 ```
 
-
-![](http://meteo.unican.es/work/juaco/aggregationMember.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/aggregationMember.png)
