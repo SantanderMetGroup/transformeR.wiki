@@ -60,10 +60,12 @@ plotMeanGrid(sub.geo.multi)
 ```r
 
 sub.Grid <- subsetGrid(multi, var = "tp")
-plotMeanGrid(sub.Grid)
+plotClimatology(climatology(sub.Grid, list(FUN = "mean", na.rm = T)), 
+                backdrop.theme = "countries", 
+                main = attr(sub.Grid$Variable, "longname"))
 
 ```
-![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation6.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation6.0.png)
 
 
 #### Members:
