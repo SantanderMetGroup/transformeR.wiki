@@ -15,7 +15,7 @@ Note the behaviour of `plotMeanGrid` when a multigrid is given as input:
 plotMeanGrid(example.mg)
 ```
 
-![](http://meteo.unican.es/work/downscaler/wiki/figs/Manipulation1.png)
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation1.png)
 
 The data structure of a multigrid incorporates a new dimension in the `Data` array, labelled `var`, along which the different variables composing the multigrid are stacked:
 
@@ -32,11 +32,11 @@ The opposite operation (i.e. extracting a variable from a multigrid), can be don
 tas <- subsetGrid(example.mg, var = "tas")
 
 ```
-Go to section [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/downscaleR/wiki/Spatio-temporal subsetting) for more examples of data subsetting.
+Go to section [Spatio-temporal subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Spatio-temporal subsetting) for more examples of data subsetting.
 
 ***
 
-[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/downscaleR/wiki)
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/transformeR/wiki)
 
 
 ```r
