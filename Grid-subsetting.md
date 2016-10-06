@@ -1,5 +1,5 @@
 
-Function `subsetFied` in `transformeR` allows to make subsets of the loaded grid data, hence, the needed data can be loaded at once and then make subsets of the geographic domain or the time period creating several objects from the same data.
+Function `subsetGrid` in `transformeR` allows to make subsets of the loaded grid data, hence, the needed data can be loaded at once and then make subsets of the geographic domain or the time period creating several objects from the same data.
 
 #### Time period:
 ```r
