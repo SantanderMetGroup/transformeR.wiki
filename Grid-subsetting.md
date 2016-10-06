@@ -65,7 +65,17 @@ plotMeanGrid(sub.Grid)
 ```
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation6.png)
 
-If the data is multimember, function `subsetFied` can also be applied to select some members.
+
+#### Member subsetting:
+If the data is multimember, function `subsetGrid` can also be applied to select some members.
+
+```r
+data(S4_Iberia_tas)
+sub.mem <- subsetGrid(S4_Iberia_tas, members = c(1, 3, 5,))
+plotClimatology(climatology(sub.mem, list(FUN = "mean", na.rm = T))) 
+
+```
+![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation6.1.png)
 
 ***
 
