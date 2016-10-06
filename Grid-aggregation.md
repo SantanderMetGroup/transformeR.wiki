@@ -175,8 +175,9 @@ str(clim_hindcast_bymember$Data)
 In a similar vein, spatial aggregation is done using the same interface. Two arguments, `aggr.lon` and `aggr.lat` allow special aggregations treating longitude and latitude dimensions separately. For instance, the following request calculates the accumulated winter precipitation averaged by latitude:
 
 ```r
-tp_lat <- aggregateGrid(NCEP_Iberia_tp, aggr.lon = list(FUN = "mean"),
-                                        aggr.y = list(FUN = "sum"))
+tp_lat <- aggregateGrid(NCEP_Iberia_tp, 
+                        aggr.y = list(FUN = "sum"),
+                        aggr.lon = list(FUN = "mean"))
 
 ## [2016-05-09 11:27:43] Performing annual aggregation...
 ## [2016-05-09 11:27:43] Done.
