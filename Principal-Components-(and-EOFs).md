@@ -20,10 +20,10 @@ data(NCEP_Iberia_tp)
 data(NCEP_Iberia_tas)
 pred <- makeMultiGrid(NCEP_Iberia_tas, NCEP_Iberia_tp)
 
-# This is how the multifield looks like:
-plotMeanField(pred)
 ```
+<!--
 ![](http://meteo.unican.es/work/transformeR/wiki/figs/Manipulation15.png)
+-->
 
 #Principal Components and EOFs
 
