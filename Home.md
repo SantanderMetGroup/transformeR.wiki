@@ -4,7 +4,7 @@ _Bedia, J., Iturbide, M., and Gutiérrez, J.M._
 
 **transformeR** is an R package for climate data manipulation and transformation including subsetting, regridding, and data conversion. 
 
-This package is part of the [climate4R bundle](http://www.meteo.unican.es/climate4r), formed by [loadeR](https://github.com/SantanderMetGroup/loadeR), transformeR, [downscaleR](https://github.com/SantanderMetGroup/downscaleR) and [visualizeR](https://github.com/SantanderMetGroup/visualizeR).
+This package is part of the [climate4R bundle](http://www.meteo.unican.es/climate4r), formed by `loadeR`, `transformeR`, `downscaleR` and `visualizeR`.
 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
