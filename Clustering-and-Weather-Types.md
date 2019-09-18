@@ -1,6 +1,12 @@
 ## Clustering Analysis
 
+The Clustering Analysis consists on making subgroups within a given group of observations. The aim of this analysis is to create subgroups that will contain observations as similar as possible to each other. There are some clustering techniques, i.e., **_K-means_**, **_Hierarchical_**  or _**SOM**_  (Self-Organized Maps). 
+
+The function `clusterGrid` allows doing Clustering Analysis following one of the three algorithms mentioned. The grid with the observations inputted to this function can be also a multigrid or a multimember multigrid. The new C4R grid outputted will contain the clusters created in the dimension 'time'.
+
 ### Kmeans:
+
+
 
 ```r
 data(NCEP_Iberia_psl, package = "transformeR")
