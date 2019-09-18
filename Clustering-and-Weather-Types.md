@@ -25,7 +25,9 @@ mg <- cluster2plot(clusters)
 require(visualizeR)
 spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
+
 ![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_kmeans.png)
+
 
 ### Hierarchical:
 
@@ -47,6 +49,7 @@ spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clust
 
 ![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_hierarchical.png)
 
+
 ### SOM:
 
 While using the SOM algorithm, the argument `centers` is provided as a two-element vector, indicating the dimensions `{xdim, ydim}` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained.
@@ -63,4 +66,5 @@ mg <- cluster2plot(clusters)
   # Argument 'members' was ignored: Input grid is not a multimember grid object 
 spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
+
 ![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_SOM.png)
