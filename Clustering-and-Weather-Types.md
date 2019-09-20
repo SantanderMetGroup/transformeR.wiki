@@ -26,8 +26,7 @@ require(visualizeR)
 spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_kmeans.png)
-
+<img src="https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_kmeans.png" height="500" />
 
 ### Hierarchical:
 
@@ -47,7 +46,7 @@ mg <- cluster2plot(clusters)
 spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_hierarchical.png)
+<img src="https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_hierarchical.png" height="400" />
 
 
 ### SOM:
@@ -67,4 +66,5 @@ mg <- cluster2plot(clusters)
 spatialPlot(mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-![](https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_SOM.png)
+<img src="https://github.com/juanferngran/transformeR/blob/ana-devel/man/example/clustering_SOM.png" height="500" />
+
