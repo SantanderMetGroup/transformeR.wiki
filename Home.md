@@ -8,8 +8,8 @@ This package is part of the [climate4R bundle](http://www.meteo.unican.es/climat
 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
-1. [Package Installation](https://github.com/SantanderMetGroup/transformeR/wiki/Installation)
-2. Included illustrative datasets
+0. [Package Installation](https://github.com/SantanderMetGroup/transformeR/wiki/Installation)
+1. Included illustrative datasets
 2. Standard data manipulation
    1. [Creating multi-grids](https://github.com/SantanderMetGroup/transformeR/wiki/Creating-multi-grids)
    2. [Grid aggregation](https://github.com/SantanderMetGroup/transformeR/wiki/Grid-aggregation)
