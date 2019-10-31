@@ -54,8 +54,7 @@ While using the SOM algorithm, the argument `centers` is provided as a two-eleme
 In this example, SOM is forced to create 10 clusters:
 ```r
 clusters<- clusterGrid(NCEP_Iberia_psl, type="som", centers = c(10,1))
-```
-```r
+
 clim <- climatology(clusters)
   # [2019-10-31 10:49:48] - Computing climatology...
   # [2019-10-31 10:49:48] - Done.
