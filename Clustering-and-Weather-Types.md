@@ -65,6 +65,39 @@ spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clu
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/devel/man/example/clustering_SOM.png" height="500" />
 
-## Weather Types
 
+### Lamb Weather Types:
+
+Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972)[1]. It is applied to daily sea level pressure and it is classed into one of 27 types. 
+
+In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period in order to obtain the LWTs using `clusterGrid`. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that `loadeR` library from the [climate4R bundle](http://www.meteo.unican.es/climate4r) is used for reading purposes.
+
+
+```r
+library(loadeR)
+
+# UDG-TAP log in
+loginUDG(username = "*****", password = "*****")
+
+NCEP_slp_2001_2010 <- loadGridData(dataset = "http://meteo.unican.es/tds5/dodsC/ncepReanalysis1/ncepReanalysis1_4xDaily.ncml", var = "slp", latLim = c(30,70), lonLim = c(-70,10), years = 2001:2010, time="DD", aggr.d="mean") 
+
+clusters<- clusterGrid(NCEP_slp_2001_2010, type="lamb")
+```
+
+Plot the spatial distribution of the LWTs:
+
+```r
+clim <- climatology(clusters)
+  # [2019-10-31 11:18:00] - Computing climatology...
+  # [2019-10-31 11:18:01] - Done.
+
+spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP (Lamb WTs)", as.table = TRUE)
+```
+
+
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/juan-devel/man/example/lambWT.png" height="600" />
+
+
+
+> [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139.
 
