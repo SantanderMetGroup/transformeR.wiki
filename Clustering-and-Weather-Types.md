@@ -25,7 +25,7 @@ require(visualizeR)
 spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-<img src="https://github.com/SantanderMetGroup/transformeR/blob/devel/man/example/clustering_kmeans.png" height="500" />
+<img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_kmeans.png" height="600" />
 
 ### Hierarchical:
 
@@ -44,7 +44,7 @@ clim <- climatology(clusters)
 spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-<img src="https://github.com/SantanderMetGroup/transformeR/blob/devel/man/example/clustering_hierarchical.png" height="400" />
+<img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_hierarchical.png" height="500" />
 
 
 ### SOM:
@@ -63,7 +63,7 @@ clim <- climatology(clusters)
 spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
-<img src="https://github.com/SantanderMetGroup/transformeR/blob/devel/man/example/clustering_SOM.png" height="500" />
+<img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_SOM.png" height="600" />
 
 
 ### Lamb Weather Types:
@@ -95,7 +95,7 @@ spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clu
 ```
 
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/juan-devel/man/example/lambWT.png" height="600" />
+<img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_lamb.png" height="600" />
 
 
 
