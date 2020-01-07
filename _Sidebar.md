@@ -7,4 +7,4 @@
    3. [Grid subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Grid-subsetting)
    4. [Regridding](https://github.com/SantanderMetGroup/transformeR/wiki/Regridding)
 3. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/transformeR/wiki/Principal-Components-(and-EOFs))
-4. [Clustering and Weather Types](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-and-Weather-Types)
+4. [Clustering and Weather Types](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-and-Circulation-Weather-Types)
