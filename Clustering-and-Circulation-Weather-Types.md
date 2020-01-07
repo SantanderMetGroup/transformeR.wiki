@@ -1,28 +1,33 @@
 ## Clustering Analysis
 
-The aim of Clustering Analysis is to create subgroups that will contain observations as similar as possible to each other within a given group of observations. The clustering techniques can be used in Weather Typing. Weather types (WTs) form one of the basic methods of classifying atmospheric circulation patterns in synoptic climatology. 
+The aim of Clustering Analysis is to create subgroups that will contain observations as similar as possible to each other within a given group of observations. The clustering techniques can be used in Circulation Weather Typing. Circulation types (CTs) and Weather types (WTs) form one of the basic methods of classifying atmospheric circulation patterns in synoptic climatology. CTs refers to clusters of variables at atmospheric level and WTs refers to clusters of variables at surface level.
 
-The function `clusterGrid` allows doing Clustering Analysis following any of this clustering algorithms: **_K-means_**, **_Hierarchical_**, _**SOM**_  (Self-Organized Maps) and _**Lamb WTs**_. The grid with the observations inputted to this function can be a multimember grid. The new C4R grid outputted will be a multigrid containing the clusters created in the dimension 'var'.
+The function `clusterGrid` allows doing Clustering Analysis following any of this clustering algorithms: **_K-means_**, **_Hierarchical_**, _**SOM**_  (Self-Organized Maps) and _**Lamb WTs**_. The grid with the observations inputted to this function can be a multimember multigrid. The function also allows to make clustering analysis of a second multimember multigrid inputted referring to a first grid. This new grid may have a different time-dimension frame (`newdata`) or may have the same time-dimension frame (`y`) as the reference input grid. 
+
+The C4R grid returned as output will be either the reference grid or the `newdata / y`, containing the clustering analysis results saved as attributes. Centroids of clusters from input grid (attribute `centroids`) and the days corresponding to each cluster (attribute `index`) may have special interest. 
 
 ### K-means:
 
-The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. Its main feature is that the number of clusters (argument `centers`) needs to be provided (no default). Otherwise, the function will stop raising an error. An example of doing clustering analysis using K-means in `clusterGrid` is provided:
+The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) to be provided (no default). Otherwise, the function will stop raising an error. An important feature of K-means is that it uses random initialization in order to obtain the clusters, so the result can slightly vary on the centroids and different order will be obtain every time k-means is run. An example of doing clustering analysis using K-means in `clusterGrid` is provided:
 
 ```r
 data(NCEP_Iberia_psl, package = "transformeR")
 ```
-A re-analysis of the Sea Pressure Level over the Iberia peninsula will be used as Dataset.
+A re-analysis of the Sea Pressure Level over the Iberia peninsula will be used as Dataset in order to obtain 10 CTs (the clusters): 
 ```r
 clusters<- clusterGrid(NCEP_Iberia_psl, type="kmeans", centers=10, iter.max=1000)
 ```
-After that, the clusters can be plotted by using `spatialPlot`, a function in `visualizeR`:
+After that, the centroids of the CTs can be plotted by using `spatialPlot`, a function in `visualizeR`, if we first process the output of `clusterGrid` by using `subsetGrid` as follows:
 ```r
-clim <- climatology(clusters)
-  # [2019-10-31 10:32:51] - Computing climatology...
-  # [2019-10-31 10:32:51] - Done.
+cts <- lapply(1:attr(clusters, "centers"), function(x) {
+  climatology(subsetGrid(clusters, cluster = x))})
 
-require(visualizeR)
-spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+#A list of grids with K elements was created and CTs centroids are now located in time-dimension of the grids
+#"makeMultiGrid" can be used to create a multigrid containing all the elements from the CTs list.
+
+cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
+spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+
 ```
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_kmeans.png" height="600" />
@@ -99,4 +104,7 @@ spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clu
 
 
 > [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139.
+
+
+
 
