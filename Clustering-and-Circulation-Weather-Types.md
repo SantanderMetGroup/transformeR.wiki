@@ -8,7 +8,7 @@ The C4R grid returned as output will be either the reference grid or the `newdat
 
 ### K-means:
 
-The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) to be provided (no default). Otherwise, the function will stop raising an error. An important feature of K-means is that it uses random initialization in order to obtain the clusters, so the result can slightly vary on the centroids and different order will be obtain every time k-means is run. An example of doing clustering analysis using K-means in `clusterGrid` is provided:
+The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) to be provided (no default). Otherwise, the function will stop raising an error. An important feature of K-means is that it uses random initialization in order to obtain the clusters, so the result can slightly vary on the centroids and different clusters order will be obtain every time k-means is run. An example of doing clustering analysis using K-means in `clusterGrid` is provided:
 
 ```r
 data(NCEP_Iberia_psl, package = "transformeR")
