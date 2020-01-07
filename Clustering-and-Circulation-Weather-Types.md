@@ -40,13 +40,13 @@ In this example, `centers` will not be provided, so the algorithm decides the nu
 ```r
 clusters<- clusterGrid(NCEP_Iberia_psl, type="hierarchical")
 ```
-The clusters will be plotted using `spatialPlot`:
+The clusters will be plotted using `spatialPlot` after processing the data with `subsetGrid` and `makeMultiGrid`:
 ```r
-clim <- climatology(clusters)
-  # [2019-10-31 10:47:51] - Computing climatology...
-  # [2019-10-31 10:47:51] - Done.
-  
-spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+cts <- lapply(1:attr(clusters, "centers"), function(x) {
+  climatology(subsetGrid(clusters, cluster = x))})
+cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
+spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+
 ```
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_hierarchical.png" height="450" />
@@ -56,15 +56,14 @@ spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clu
 
 While using the SOM algorithm, the argument `centers` is provided as a two-element vector, indicating the dimensions `{xdim, ydim}` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained.
 
-In this example, SOM is forced to create 10 clusters:
+In this example, SOM is forced to create 10 CTs, that will be plotted later:
 ```r
 clusters<- clusterGrid(NCEP_Iberia_psl, type="som", centers = c(10,1))
 
-clim <- climatology(clusters)
-  # [2019-10-31 10:49:48] - Computing climatology...
-  # [2019-10-31 10:49:48] - Done.
- 
-spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+cts <- lapply(1:attr(clusters, "centers"), function(x) {
+  climatology(subsetGrid(clusters, cluster = x))})
+cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE) 
+spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_SOM.png" height="600" />
@@ -74,28 +73,20 @@ spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clu
 
 Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972)[1]. It is applied to daily sea level pressure and it is classed into one of 27 types. 
 
-In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period in order to obtain the LWTs using `clusterGrid`. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that `loadeR` library from the [climate4R bundle](http://www.meteo.unican.es/climate4r) is used for reading purposes.
-
+In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period in order to obtain the LWTs using `clusterGrid`. This dataset is included in `transformeR` package.
 
 ```r
-library(loadeR)
-
-# UDG-TAP log in
-loginUDG(username = "*****", password = "*****")
-
-NCEP_slp_2001_2010 <- loadGridData(dataset = "http://meteo.unican.es/tds5/dodsC/ncepReanalysis1/ncepReanalysis1_4xDaily.ncml", var = "slp", latLim = c(30,70), lonLim = c(-70,10), years = 2001:2010, time="DD", aggr.d="mean") 
+data(NCEP_slp_2001_2010, package = "transformeR")
 
 clusters<- clusterGrid(NCEP_slp_2001_2010, type="lamb")
+
 ```
-
 Plot the spatial distribution of the LWTs:
-
 ```r
-clim <- climatology(clusters)
-  # [2019-10-31 11:18:00] - Computing climatology...
-  # [2019-10-31 11:18:01] - Done.
-
-spatialPlot(clim, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP (Lamb WTs)", as.table = TRUE)
+cts <- lapply(1:attr(clusters, "centers"), function(x) {
+  climatology(subsetGrid(clusters, cluster = x))})
+cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
+spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP (Lamb WTs)", as.table = TRUE)
 ```
 
 
