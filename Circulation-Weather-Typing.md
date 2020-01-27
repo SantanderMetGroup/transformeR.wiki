@@ -1,0 +1,1 @@
+## Analysis and Prediction of Circulation Weather Types (CWTs)
