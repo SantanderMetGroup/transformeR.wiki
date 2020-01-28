@@ -10,7 +10,7 @@ The function `clusterGrid` allows doing Clustering Analysis following any of thi
 
 The grid with the observations inputted to this function can be a multimember multigrid. When doing clustering analysis of multiple variables, the function make use of `scaleGrid` before applying the chosen algorithm in order to obtain a proper result. 
 
-The function also allows to make clustering analysis of a second multimember multigrid inputted referring to a first grid. This new grid may have a different time-dimension frame (`newdata`) or may have the same time-dimension frame (`y`) as the reference input grid. 
+The function may be useful for [Circulation Weather Types analysis and prediction](https://github.com/SantanderMetGroup/transformeR/wiki/Circulation-Weather-Typing). In addition to input an unique `grid`, the function allows to make clustering analysis of a second multimember multigrid inputted referring to the first grid. This new grid (`newdata`) may contain the same atmospheric variables as `grid` and cover a different time frame, i.e. future dates, in order to do Circulation typing in the future. It is also possible to do Weather typing if surface variables are inputted (`y`) and cover the same time frame as the reference input grid. 
 
 The C4R grid returned as output will be either the reference grid or the `newdata / y`, containing the clustering analysis results saved as attributes. Centroids of clusters from input grid (attribute `centroids`) and the days corresponding to each cluster (attribute `index`) may have special interest. 
 
