@@ -4,7 +4,7 @@ Clustering is broadly classified as an unsupervised learning family of algorithm
 
 ### Function `clusterGrid`
 
-The function `clusterGrid` is the workhorse for the application of different [clustering techniques](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Algorithms). The primary input is a climate4R "grid", possibly containing multiple variables ("multigrid") and/or members. Preprocessing operations required are undertaken under the hood to ease its application. For example, scaling of the input variables is internally undertaken via the `scaleGrid` function. In addition to model training (i.e., cluster analysis of a given dataset), prediction of new data is straightforward via the `newdata` argument, allowing its application in different research applications, including seasonal forecasting or climate change studies.  
+The function `clusterGrid` is the workhorse for the application of different [clustering techniques](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Algorithms). The primary input is a climate4R "grid", possibly containing multiple variables ([multigrid](https://github.com/SantanderMetGroup/transformeR/wiki/Creating-multi-grids)) and/or members. Preprocessing operations required are undertaken under the hood to ease its application. For example, scaling of the input variables is internally undertaken via the `scaleGrid` function. In addition to model training (i.e., cluster analysis of a given dataset), prediction of new data is straightforward via the `newdata` argument, allowing its application in different research applications, including seasonal forecasting or climate change studies.  
 
 The specific clustering implementation available through `clusterGrid` with examples are next shown:
 
