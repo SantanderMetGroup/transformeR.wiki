@@ -18,4 +18,4 @@ This wiki provides an up-to-date description of the package functionalities, wit
 3. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/transformeR/wiki/Principal-Components-(and-EOFs))
 4. [Circulation and Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering)
    1. [Clustering Algorithms](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Algorithms)
-   2. [Circulation Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Circulation-Weather-Typing)
+   2. [Circulation Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Example.-Classification-and-prediction-of-circulation-weather-types)
