@@ -16,6 +16,6 @@ This wiki provides an up-to-date description of the package functionalities, wit
    3. [Grid subsetting](https://github.com/SantanderMetGroup/transformeR/wiki/Grid-subsetting)
    4. [Regridding](https://github.com/SantanderMetGroup/transformeR/wiki/Regridding)
 3. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/transformeR/wiki/Principal-Components-(and-EOFs))
-4. [Clustering Analysis](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Analysis)
+4. [Circulation and Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering)
    1. [Clustering Algorithms](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Algorithms)
    2. [Circulation Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Circulation-Weather-Typing)
