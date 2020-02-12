@@ -9,4 +9,4 @@
 3. [Principal Components (and EOFs)](https://github.com/SantanderMetGroup/transformeR/wiki/Principal-Components-(and-EOFs))
 4. [Circulation and Weather Typing](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering)
    1. [Clustering Algorithms](https://github.com/SantanderMetGroup/transformeR/wiki/Clustering-Algorithms)
-   2. [Worked example](https://github.com/SantanderMetGroup/transformeR/wiki/Example.-Classification-and-prediction-of-circulation-weather-types)
+   2. [Worked example](https://github.com/SantanderMetGroup/transformeR/wiki/Example.-Analysis-and-prediction-of-circulation-weather-types)
