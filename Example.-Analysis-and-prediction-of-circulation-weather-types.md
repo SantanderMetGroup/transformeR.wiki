@@ -35,7 +35,17 @@ table(wt.index2)
 #   1   2   3   4   5   6   7   8   9  10 
 # 228 237 179 206 160 109 286  97  59 243
 ```
-It can be notice that CT number 7 is the most frequent for the predicted period and its frequency increased considering the training period. This CT can be extracted from the output grid `clusters.prediction` for further analysis by using the function `subsetGrid` with the `cluster` argument: 
+A plot representing the Absolute Frequencies of the CTs for the training and prediction data can be generated with the following code in order to give a visual idea of the outcome of this experiment: 
+```r
+t <- table(wt.index); t2 <- table(wt.index2)
+plot(t,ylim=c(0,300), ty = "h", col = 155, xlab = "Circulation Type ID", ylab = "Freq.")
+lines(t2, ty = "b", col = 60)
+legend("topleft", legend = c("Training","Prediction"), col = c(155,60), bty = "n", pch=20 , pt.cex = 2, cex = 0.8, horiz = FALSE, inset = c(0.05, 0.05))
+title(main = "Absolute Frequencies of Circulation Types")
+```
+<img src="https://github.com/SantanderMetGroup/transformeR/blob/devel/man/example/CTs_comparison.png" height="500" />
+
+It can be notice that CT number 7 is the most frequent for the predicted period and its frequency increased comparing to the training period. This CT can be extracted from the output grid `clusters.prediction` for further analysis by using the function `subsetGrid` with the `cluster` argument: 
 ```r    
 CT7 <- subsetGrid(grid = clusters.prediction, cluster = 7)
 ```
