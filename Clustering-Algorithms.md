@@ -18,7 +18,7 @@ cts <- lapply(1:attr(clusters, "centers"), function(x) {
 #"makeMultiGrid" can be used to create a multigrid containing all the elements from the CTs list.
 
 cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
-spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Kmeans)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 
 ```
 
@@ -37,7 +37,7 @@ The clusters will be plotted using `spatialPlot` after processing the data with 
 cts <- lapply(1:attr(clusters, "centers"), function(x) {
   climatology(subsetGrid(clusters, cluster = x))})
 cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
-spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (Hierarchical)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 
 ```
 
@@ -55,7 +55,7 @@ clusters<- clusterGrid(NCEP_Iberia_psl, type="som", centers = c(10,1))
 cts <- lapply(1:attr(clusters, "centers"), function(x) {
   climatology(subsetGrid(clusters, cluster = x))})
 cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE) 
-spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
+visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP Iberia (SOM)", layout = c(2,ceiling(attr(clusters, "centers")/2)), as.table = TRUE)
 ```
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_SOM.png" height="600" />
@@ -63,7 +63,7 @@ spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL C
 
 ### Lamb Weather Types:
 
-Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972)[1]. It is applied to daily sea level pressure and it is classed into one of 27 types. 
+Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972). It is applied to daily sea level pressure data and 26 different WTs are defined, 10 pure types (NE, E, SE, S, SW, W, NW, N, C and A) and 16 hybrid types (8 for each C and A hybrid). For further information, check Jones et Al. (2013)[1]
 
 In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period in order to obtain the LWTs using `clusterGrid`. This dataset is included in `transformeR` package.
 
@@ -78,7 +78,7 @@ Plot the spatial distribution of the LWTs:
 cts <- lapply(1:attr(clusters, "centers"), function(x) {
   climatology(subsetGrid(clusters, cluster = x))})
 cts.mg <- makeMultiGrid(cts, skip.temporal.check = TRUE)
-spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP (Lamb WTs)", as.table = TRUE)
+visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL Clusters from NCEP (Lamb WTs)", as.table = TRUE)
 ```
 
 
@@ -86,4 +86,4 @@ spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE, main="PSL C
 
 
 
-> [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139.
+> [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139. [https://doi.org/10.1002/joc.3498](https://doi.org/10.1002/joc.3498)
