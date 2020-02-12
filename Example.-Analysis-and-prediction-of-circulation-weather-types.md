@@ -1,6 +1,6 @@
 ## Analysis and Prediction of Circulation Weather Types (CWTs)
 
-This is a working example of the application of analysis and prediction of CTs and WTs. In the next example, the clusters of a subset of the GCM CMIP5 dataset will be firstly obtained, considering the Sea Pressure Level (`psl`), Near-Surface Air Temperature (`tas`) and Specific Humidity at a height of 850m (`hus850`) over the Iberia peninsula in the winter season during the period of 1983-2002 (arg. `grid`). This will constitute a training Circulation Typing exercise. Later on, the clusters of the same subset of the GCM CMIP5 but in the future time domain 2081-2100 (arg. `newdata`) will be predicted referring to the training analysis. With this, the CTs of Iberia peninsula in the future time domain can be predicted, and it can be analyzed the change of the frequency of appearance of each CT considering both time domains. 
+This is a working example of the application of analysis and prediction of CTs and WTs. In the next example, the clusters of a subset of the GCM CMIP5 dataset will be firstly obtained, considering the Sea Pressure Level (`psl`), Near-Surface Air Temperature (`tas`) and Specific Humidity at a height of 850m (`hus850`) over the Iberia peninsula in the winter season during the period of 1983-2002 (arg. `grid`). This will constitute an analysis of Circulation Types from training data. Later on, the clusters of the same subset of the GCM CMIP5 but in the future time domain 2081-2100 (arg. `newdata`) will be predicted referring to the training analysis. With this, the CTs of Iberia peninsula in the future time domain can be predicted, and it can be analyzed the change of the frequency of appearance of each CT considering both time domains. 
 
 ```r
 #Data for training 
@@ -8,7 +8,7 @@ grid <- makeMultiGrid(CMIP5_Iberia_psl, CMIP5_Iberia_tas, CMIP5_Iberia_hus850)
 #Data for prediction
 newdata <- makeMultiGrid(CMIP5_Iberia_psl.rcp85, CMIP5_Iberia_tas.rcp85, CMIP5_Iberia_hus850.rcp85)
 ```
-All the used datasets are included in `transformeR` package. Now that `grid` and `newdata` inputs are ready, the clustering analysis for the training data can be performed. It is considered `centers = 10` for the example: 
+All the used datasets are included in `transformeR` package. Now that `grid` and `newdata` inputs are ready, the clustering analysis for the training data can be performed. It is considered **_k-means_** algorithm and `centers = 10` for this example: 
 ```r
 clusters.training <- clusterGrid(grid = grid, type = "kmeans", centers = 10, iter.max = 10000, nstart = 10)
 ```
@@ -35,7 +35,7 @@ table(wt.index2)
 #   1   2   3   4   5   6   7   8   9  10 
 # 228 237 179 206 160 109 286  97  59 243
 ```
-It can be notice that CT number 7 is the most frequent for the predicted period and its frequency increased considering the training period. This CT can be extracted from the output grid `clusters.prediction` by using the function `subsetGrid` with the `cluster` argument: 
+It can be notice that CT number 7 is the most frequent for the predicted period and its frequency increased considering the training period. This CT can be extracted from the output grid `clusters.prediction` for further analysis by using the function `subsetGrid` with the `cluster` argument: 
 ```r    
 CT7 <- subsetGrid(grid = clusters.prediction, cluster = 7)
 ```
