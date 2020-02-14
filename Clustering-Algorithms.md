@@ -8,7 +8,7 @@ library(visualizeR)
 
 ### K-means:
 
-The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) with no default. The K-means algorithm uses random initialization in order to obtain the clusters, so different centroid coordinates and cluster ordering will be obtained at each realization. These and other additional features of the K-means algorithm can be handled and tuned by passing `clusterGrid` the specific arguments of the `kmeans` function of the R package `stats`. An example is next provided:
+The aim of K-means algorithm [1] is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) with no default. The K-means algorithm uses random initialization in order to obtain the clusters, so different centroid coordinates and cluster ordering will be obtained at each realization. These and other additional features of the K-means algorithm can be handled and tuned by passing `clusterGrid` the specific arguments of the `kmeans` function of the R package `stats`. An example is next provided:
 
 ```r
 data(NCEP_Iberia_psl, package = "transformeR")
@@ -62,7 +62,7 @@ visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 ### SOM:
 
-In SOM the argument `centers` is provided as a two-element vector, indicating the dimensions `c(xdim, ydim)` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained.
+SOM is an extended version of k-means algorithm where the centroids of each cluster get self-organized into an user-friendly and efficient topology. In SOM the argument `centers` is provided as a two-element vector, indicating the dimensions `c(xdim, ydim)` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained [2].
 
 In this example, SOM is forced to create 10 CTs, that will be plotted later:
 ```r
@@ -82,7 +82,7 @@ spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 ### Lamb Weather Types:
 
-Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972). It is applied to daily sea level pressure data and 26 different WTs are defined, 10 pure types (NE, E, SE, S, SW, W, NW, N, C and A) and 16 hybrid types (8 for each C and A hybrid). For further information, check Jones _et al._ (2013)[1]
+Lamb Weather Types (LWTs) is one of the best known and most analysed WTs developed for the British Isles by Lamb (1972)[3]. It is applied to daily sea level pressure data and 26 different WTs are defined, 10 pure types (NE, E, SE, S, SW, W, NW, N, C and A) and 16 hybrid types (8 for each C and A hybrid). For further information, check Jones _et al._ (2013)[4]
 
 In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period in order to obtain the LWTs using `clusterGrid`. This dataset is included in `transformeR` package.
 
@@ -106,7 +106,15 @@ visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 <img src="https://github.com/SantanderMetGroup/transformeR/blob/juan-devel/man/example/clustering_lamb.png" height="600" />
 
-> [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139. [https://doi.org/10.1002/joc.3498](https://doi.org/10.1002/joc.3498)
+> [1] Anderberg, M. R.(1973).Cluster Analysis for Applications. Academic Press,New York.
+
+> [2] Kohonen, T.(2001).Self-Organizing Maps. Third, extended edition. Springer.
+
+> [3] Lamb HH. 1972. British Isles weather types and a register of daily
+sequence of circulation patterns, 1861–1971’. Geophysical Memoir
+116, HMSO, London.
+
+> [4] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139. [https://doi.org/10.1002/joc.3498](https://doi.org/10.1002/joc.3498)
 
 ### Session Info
 
