@@ -3,6 +3,7 @@
 The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) with no default. The K-means algorithm uses random initialization in order to obtain the clusters, so different centroid coordinates and cluster ordering will be obtained at each realization. These and other additional features of the K-means algorithm can be handled and tuned by passing `clusterGrid` the specific arguments of the `kmeans` function of the R package `stats`. An exmaple is next provided:
 
 ```r
+library(transformeR)
 data(NCEP_Iberia_psl, package = "transformeR")
 ```
 A re-analysis of the Sea Pressure Level over the Iberia peninsula will be used as Dataset in order to obtain 10 CTs (the clusters): 
@@ -88,3 +89,31 @@ visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 
 > [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139. [https://doi.org/10.1002/joc.3498](https://doi.org/10.1002/joc.3498)
+
+### Session Info
+
+```
+R version 3.6.2 (2019-12-12)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 18.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.7.1
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.7.1
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=es_ES.UTF-8        LC_COLLATE=en_US.UTF-8     LC_MONETARY=es_ES.UTF-8   
+ [6] LC_MESSAGES=en_US.UTF-8    LC_PAPER=es_ES.UTF-8       LC_NAME=C                  LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=es_ES.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] magrittr_1.5      transformeR_1.7.1
+
+loaded via a namespace (and not attached):
+ [1] Rcpp_1.0.3          rmsfact_0.0.3       codetools_0.2-16    lattice_0.20-38     grid_3.6.2          spam_2.5-1          kohonen_3.0.10     
+ [8] raster_3.0-12       sp_1.3-2            akima_0.6-2         cowsay_0.7.0        Matrix_1.2-18       fortunes_1.5-4      tools_3.6.2        
+[15] RcppEigen_0.3.3.7.0 maps_3.3.0          fields_10.3         parallel_3.6.2      abind_1.4-5         compiler_3.6.2      dotCall64_1.0-0  
+```
