@@ -1,11 +1,12 @@
 ### K-means:
 
-The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) to be provided (no default). Otherwise, the function will stop raising an error. An important feature of K-means is that it uses random initialization in order to obtain the clusters, so the result can slightly vary on the centroids and different clusters order will be obtain every time k-means is run. An example of doing clustering analysis using K-means in `clusterGrid` is provided:
+The aim of K-means algorithm is to obtain the minimum distance between observation within the same subgroup. This algorithm requires the _K_ number of clusters (argument `centers`) with no default. The K-means algorithm uses random initialization in order to obtain the clusters, so different centroid coordinates and cluster ordering will be obtained at each realization. These and other additional features of the K-means algorithm can be handled and tuned by passing `clusterGrid` the specific arguments of the `kmeans` function of the R package `stats`. An exmaple is next provided:
 
 ```r
 data(NCEP_Iberia_psl, package = "transformeR")
 ```
 A re-analysis of the Sea Pressure Level over the Iberia peninsula will be used as Dataset in order to obtain 10 CTs (the clusters): 
+
 ```r
 clusters<- clusterGrid(NCEP_Iberia_psl, type="kmeans", centers=10, iter.max=1000)
 ```
