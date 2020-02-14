@@ -110,6 +110,10 @@ visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 ### Session Info
 
+```R
+sessionInfo(package = c("transformeR", "visualizeR"))
+```
+
 ```
 R version 3.6.2 (2019-12-12)
 Platform: x86_64-pc-linux-gnu (64-bit)
@@ -125,13 +129,18 @@ locale:
 [11] LC_MEASUREMENT=es_ES.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] stats     graphics  grDevices utils     datasets  methods   base     
+character(0)
 
 other attached packages:
-[1] magrittr_1.5      transformeR_1.7.1
+[1] transformeR_1.7.2 visualizeR_1.5.1 
 
 loaded via a namespace (and not attached):
- [1] Rcpp_1.0.3          rmsfact_0.0.3       codetools_0.2-16    lattice_0.20-38     grid_3.6.2          spam_2.5-1          kohonen_3.0.10     
- [8] raster_3.0-12       sp_1.3-2            akima_0.6-2         cowsay_0.7.0        Matrix_1.2-18       fortunes_1.5-4      tools_3.6.2        
-[15] RcppEigen_0.3.3.7.0 maps_3.3.0          fields_10.3         parallel_3.6.2      abind_1.4-5         compiler_3.6.2      dotCall64_1.0-0  
+ [1] Rcpp_1.0.3              compiler_3.6.2          RColorBrewer_1.1-2      methods_3.6.2           utils_3.6.2             tools_3.6.2            
+ [7] grDevices_3.6.2         boot_1.3-24             dotCall64_1.0-0         vioplot_0.3.2           lattice_0.20-38         Matrix_1.2-18          
+[13] parallel_3.6.2          spam_2.5-1              akima_0.6-2             padr_0.5.0              raster_3.0-12           graphics_3.6.2         
+[19] mapplots_1.5.1          datasets_3.6.2          stats_3.6.2             fields_10.3             maps_3.3.0              grid_3.6.2             
+[25] base_3.6.2              data.table_1.12.6       dtw_1.21-3              pbapply_1.4-2           tcltk_3.6.2             sm_2.2-5.6             
+[31] SpecsVerification_0.5-2 sp_1.3-2                latticeExtra_0.6-28     magrittr_1.5            scales_1.0.0            codetools_0.2-16       
+[37] CircStats_0.2-6         MASS_7.3-51.5           abind_1.4-5             colorspace_1.4-1        proxy_0.4-23            munsell_0.5.0          
+[43] kohonen_3.0.10          verification_1.42       easyVerification_0.4.4  RcppEigen_0.3.3.7.0     zoo_1.8-6              
 ```
