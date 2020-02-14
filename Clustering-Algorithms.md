@@ -62,7 +62,7 @@ visualizeR::spatialPlot(cts.mg, backdrop.theme = "coastline", rev.colors = TRUE,
 
 ### SOM:
 
-SOM is an extended version of k-means algorithm where the centroids of each cluster get self-organized into an user-friendly and efficient topology. In SOM the argument `centers` is provided as a two-element vector, indicating the dimensions `c(xdim, ydim)` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained [2].
+SOM is an extended version of k-means algorithm where the centroids of each cluster get self-organized into an user-friendly and efficient topology[2]. In SOM the argument `centers` is provided as a two-element vector, indicating the dimensions `c(xdim, ydim)` of the grid. Otherwise, by default 48 clusters (8x6) with rectangular topology are obtained.
 
 In this example, SOM is forced to create 10 CTs, that will be plotted later:
 ```r
